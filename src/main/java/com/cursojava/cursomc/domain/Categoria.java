@@ -1,23 +1,31 @@
 package com.cursojava.cursomc.domain;
 
 import java.io.Serializable;
+import java.util.ArrayList;
+import java.util.List;
 
 import javax.persistence.Entity;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
+import javax.persistence.ManyToMany;
 
 @Entity
 public class Categoria implements Serializable {
-	
-	// Classe de domínio são responsáveis por identificar o objeto - são retratos de nossa entidade no banco de dados.
+
+	// Classe de domínio são responsáveis por identificar o objeto - são retratos de
+	// nossa entidade no banco de dados.
 
 	private static final long serialVersionUID = 1L;
-	
+
 	@Id
-	@GeneratedValue(strategy=GenerationType.IDENTITY)
+	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Integer id;
 	private String nome;
+
+	// Uma Categoria tem uma lista de produtos
+	@ManyToMany(mappedBy="categorias")
+	private List<Produto> produtos = new ArrayList<>();
 
 	public Categoria() {
 
@@ -27,6 +35,14 @@ public class Categoria implements Serializable {
 		super();
 		this.id = id;
 		this.nome = nome;
+	}
+
+	public List<Produto> getProdutos() {
+		return produtos;
+	}
+
+	public void setProdutos(List<Produto> produtos) {
+		this.produtos = produtos;
 	}
 
 	public Integer getId() {
@@ -71,7 +87,7 @@ public class Categoria implements Serializable {
 		if (nome == null) {
 			if (other.nome != null)
 				return false;
-		} else if (!nome.equals (other.nome))
+		} else if (!nome.equals(other.nome))
 			return false;
 		return true;
 	}
